@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+
+  # ── Full pipeline runner ──────────────────────────────────────────────
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fma_pipeline
+    environment:
+      - LOCAL_MODE=true
+      - LOCAL_DATA_ROOT=/app/data
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data
+    command: make run-pipeline
+    profiles: ["pipeline"]
+
+  # ── Streamlit dashboard ───────────────────────────────────────────────
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fma_dashboard
+    environment:
+      - LOCAL_MODE=true
+      - LOCAL_DATA_ROOT=/app/data
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8501:8501"
+    command: streamlit run dashboard/streamlit_app.py --server.address=0.0.0.0 --server.port=8501
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    profiles: ["dashboard"]
+
+  # ── Run pipeline then launch dashboard ───────────────────────────────
+  all:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fma_all
+    environment:
+      - LOCAL_MODE=true
+      - LOCAL_DATA_ROOT=/app/data
+    volumes:
+      - ./data:/app/data
+      - ./sample_data:/app/sample_data
+    ports:
+      - "8501:8501"
+    command: >
+      bash -c "make run-pipeline && streamlit run dashboard/streamlit_app.py
+      --server.address=0.0.0.0 --server.port=8501"
+    profiles: ["all"]

@@ -1,0 +1,11 @@
+portfolio_id,ticker,quantity,average_cost,purchase_date
+portfolio_01,FPT,1409,83923.0,2023-03-12
+portfolio_01,VNM,601,68772.0,2023-01-27
+portfolio_01,VIC,1485,48249.0,2023-05-20
+portfolio_01,HPG,278,28760.0,2023-01-09
+portfolio_01,VHM,161,35124.0,2023-03-01
+portfolio_01,TCB,1134,36071.0,2023-05-24
+portfolio_01,BID,507,44722.0,2023-06-29
+portfolio_01,VCB,1216,82948.0,2023-04-25
+portfolio_01,MWG,1306,51340.0,2023-01-02
+portfolio_01,SSI,1654,32752.0,2023-06-28
